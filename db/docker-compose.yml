@@ -1,0 +1,23 @@
+# PostgreSQL for Encumbrance Certificate app - UTF8 required for Tamil
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nirnai_postgres
+    environment:
+      POSTGRES_USER: nirnai
+      POSTGRES_PASSWORD: nirnai_secret
+      POSTGRES_DB: nirnai_ec
+      # Ensure UTF-8 for Tamil characters
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nirnai -d nirnai_ec"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

@@ -1,0 +1,8 @@
+# PDFs
+*.pdf
+
+# Node / Python junk (safe defaults)
+node_modules/
+.env
+__pycache__/
+*.log
